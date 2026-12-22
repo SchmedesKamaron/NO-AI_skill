@@ -176,6 +176,8 @@ python no-ai-skill/scripts/audit_text.py README.en.md
 python no-ai-skill/scripts/audit_text.py README.fr.md
 ```
 
+Consultez le [journal des modifications](changelog/README.md) pour l’historique des versions.
+
 ## Questions fréquentes
 
 ### Le Skill détermine-t-il si un article a été écrit par l’IA ?

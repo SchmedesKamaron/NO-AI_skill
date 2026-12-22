@@ -172,6 +172,8 @@ python no-ai-skill/scripts/audit_text.py README.en.md
 python no-ai-skill/scripts/audit_text.py README.fr.md
 ```
 
+See the [changelog](changelog/README.md) for version history.
+
 ## Frequently asked questions
 
 ### Does it determine whether an article was written by AI?

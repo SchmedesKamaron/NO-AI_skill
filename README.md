@@ -158,6 +158,8 @@ python no-ai-skill/scripts/audit_text.py README.en.md
 python no-ai-skill/scripts/audit_text.py README.fr.md
 ```
 
+版本变更见 [更新日志](changelog/README.md)。
+
 ## 常见问题
 
 ### 它会判断一篇文章是不是 AI 写的吗？
