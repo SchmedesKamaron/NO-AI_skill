@@ -17,6 +17,8 @@ npx skills add SchmedesKamaron/NO-AI_skill --skill no-ai-skill
 安装后，可以提出以下请求：
 
 - “用 no-ai-skill 检查这段文字哪里有模板腔，只标问题，不改写。”
+- “用 dbs 的 22 个特征检查这篇稿子，先给检测报告。”
+- “报告里第 2 处我想改，先问我意图。”
 - “把这篇 README 改得自然一点，保留命令、版本和限制。”
 - “按 no-ai-skill 列修订清单，猜测项单独放。”
 - “把这些要点写成更新说明，缺数据的地方标待补。”
@@ -26,7 +28,8 @@ npx skills add SchmedesKamaron/NO-AI_skill --skill no-ai-skill
 
 | 模式 | 用途 |
 |---|---|
-| 诊断 | 逐处引用原文，说明问题、影响、严重度和修改方向 |
+| 深度诊断 | 按 dbs 22 特征逐处引用原文，标注特征编号和严重度；默认只诊断 |
+| 意图引导改写 | 每次只问一个开放问题，确认作者意图后再给修改方向和具体改法 |
 | 改写 | 在原文上做最小有效修改，默认直接交付正文 |
 | 修订清单 | 输出可逐条取舍的清单，支持撤销和只保留稳妥项 |
 | 起草 | 只按材料成稿，缺必填事实时标待补 |
@@ -39,7 +42,7 @@ python no-ai-skill/scripts/audit_text.py article.md
 python no-ai-skill/scripts/audit_text.py article.md --format json
 ```
 
-脚本跳过代码块、行内代码和 URL，只报告可见的编辑线索，不修改文件。所有提示都需要人工复核，单个命中不构成修改理由。
+脚本跳过代码块、行内代码和 URL，只报告可见的编辑线索，不修改文件。所有提示都需要人工复核，单个命中不构成修改理由。22 特征诊断仍由 Agent 结合上下文完成。
 
 ## 开发与验证
 
@@ -56,6 +59,7 @@ no-ai-skill/
 ├── references/
 │   ├── patterns.md
 │   ├── diagnosis.md
+│   ├── dbs-features.md
 │   ├── revision.md
 │   └── examples.md
 ├── scripts/
@@ -66,12 +70,13 @@ no-ai-skill/
 
 ## 来源与许可
 
-本 Skill 是对三个 MIT 项目的原创综合与重写：
+本 Skill 综合以下项目：
 
-- [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)
-- [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)
-- [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua)
+- [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)，MIT
+- [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)，MIT
+- [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua)，MIT
+- [dontbesilent2025/dbskill](https://github.com/dontbesilent2025/dbskill)，dbs-ai-check 内容
 
-[dontbesilent2025/dbskill](https://github.com/dontbesilent2025/dbskill) 仅作为“先诊断、再确认意图、后改写”的方法论参考。其当前许可证禁止再分发、打包进其他 Skill 合集和公开发布修改版，因此其规则文本、特征编号、报告模板和追问话术未纳入本仓库。
+仓库所有者已取得 dontbesilent 的书面许可，允许将 dbs-ai-check 内容公开发布和再分发。`references/dbs-features.md` 保留 dontbesilent 署名、固定提交和 22 特征说明。再分发本 Skill 时应同时保留 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 固定提交、版权与许可详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
