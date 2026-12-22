@@ -1,6 +1,18 @@
 # NO-AI_skill
 
-> 把 AI 初稿改成清楚、自然、可负责的文字，同时不丢事实、条件和作者声音。
+[中文](README.md) | [English](README.en.md) | [Français](README.fr.md)
+
+[![Agent Skill](https://img.shields.io/badge/Agent%20Skill-Compatible-2563eb)](no-ai-skill/SKILL.md)
+
+[![文档语言](https://img.shields.io/badge/Docs-中文%20%7C%20English%20%7C%20Français-64748b)](README.md)
+
+[![测试](https://img.shields.io/badge/Tests-9%20passing-16a34a)](no-ai-skill/tests)
+
+[![许可](https://img.shields.io/badge/License-MIT%20%2B%20authorized%20third%20party-b45309)](LICENSE)
+
+> 中文版为基准文本；如译文与中文版存在差异，以中文版为准。
+
+把 AI 初稿改成清楚、自然、可负责的文字，同时不丢事实、条件和作者声音。
 
 `no-ai-skill` 是一个可安装的 Agent Skill，面向中文和英文写作。它把三类能力放在同一套流程里：
 
@@ -142,6 +154,8 @@ no-ai-skill/
 ```bash
 python -m unittest discover -s no-ai-skill/tests -v
 python no-ai-skill/scripts/audit_text.py README.md
+python no-ai-skill/scripts/audit_text.py README.en.md
+python no-ai-skill/scripts/audit_text.py README.fr.md
 ```
 
 ## 常见问题

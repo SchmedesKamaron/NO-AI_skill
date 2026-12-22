@@ -141,7 +141,7 @@ def find_density_findings(original, visible):
 
     sentences = [
         match.group(0).strip()
-        for match in re.finditer(r"[^。！？!?；;\n]+[。！？!?；;]?", visible)
+        for match in re.finditer(r"[^。！？!?；;.\n]+[。！？!?；;.]?", visible)
         if len(match.group(0).strip()) >= 8
     ]
     lengths = [len(sentence) for sentence in sentences]
@@ -159,7 +159,11 @@ def find_density_findings(original, visible):
                 }
             )
 
-    long_matches = [m for m in re.finditer(r"[^。！？!?；;\n]{101,}[。！？!?；;]?", visible)]
+    long_matches = [
+        match
+        for match in re.finditer(r"[^。！？!?；;.\n]{101,}[。！？!?；;.]?", visible)
+        if len(re.sub(r"\s", "", match.group(0))) >= 101
+    ]
     if long_matches:
         match = long_matches[0]
         findings.append(

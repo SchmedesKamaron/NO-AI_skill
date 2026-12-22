@@ -34,6 +34,21 @@ class AuditTextTests(unittest.TestCase):
         result = audit_text.audit("总而言之，这套方案意义重大。")
         self.assertEqual(json.loads(json.dumps(result, ensure_ascii=False))["counts"]["low"], 2)
 
+    def test_english_sentences_are_split_at_periods(self):
+        first = "This sentence stays below the threshold and contains enough words for an audit. "
+        second = "This second sentence also stays short, so the combined paragraph is not a long sentence."
+        result = audit_text.audit(first + second)
+        self.assertNotIn("long-sentence", [item["rule"] for item in result["findings"]])
+
+    def test_long_english_sentence_is_still_reported(self):
+        result = audit_text.audit("word " * 30 + "end.")
+        self.assertIn("long-sentence", [item["rule"] for item in result["findings"]])
+
+    def test_masked_url_padding_is_not_a_long_sentence(self):
+        text = "See https://example.com/" + "a" * 120 + " for details."
+        result = audit_text.audit(text)
+        self.assertNotIn("long-sentence", [item["rule"] for item in result["findings"]])
+
     def test_mask_preserves_offsets(self):
         text = "甲 `abc` 乙\n丙 https://example.com 丁"
         masked = audit_text.mask_protected(text)
