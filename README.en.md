@@ -8,7 +8,7 @@
 
 [![Tests](https://img.shields.io/badge/Tests-9%20passing-16a34a)](no-ai-skill/tests)
 
-[![License](https://img.shields.io/badge/License-MIT%20%2B%20authorized%20third%20party-b45309)](LICENSE)
+[![License](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 > The Chinese version is the authoritative text. If a translation differs from it, the Chinese version takes precedence.
 
@@ -194,12 +194,17 @@ protected. They are handled only when you explicitly request it.
 
 ### Can I redistribute it?
 
-You may redistribute the original and MIT-licensed portions if you retain `LICENSE` and
-`THIRD_PARTY_NOTICES.md`. The dbs-ai-check material is included under written authorization
-obtained by the repository owner. Redistribution must preserve the dontbesilent attribution,
-source, and authorization notice.
+Yes. Original content and adaptations use MITNC-1.0, which permits use, modification,
+redistribution, and sale, but excludes Anthropic, PBC and the parties defined in its terms.
+Redistribution must retain `LICENSE`, `THIRD_PARTY_NOTICES.md`, and the upstream MIT notices.
+The dbs-ai-check material is included under separate written authorization. Redistribution
+must preserve the dontbesilent attribution, source, and authorization notice.
 
 ## Sources and licensing
+
+Original content and adaptations use the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+It permits commercial use but excludes Anthropic, PBC and the parties defined in its terms.
+It is a source-available license, not an OSI-approved open-source license.
 
 This Skill synthesizes the following projects:
 

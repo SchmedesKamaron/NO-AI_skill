@@ -4,6 +4,7 @@ description: 诊断并编辑中文或英文文本中的模板腔、空泛铺垫�
 agent_created: true
 metadata:
   version: "1.1.0"
+  license: "LicenseRef-MITNC-1.0"
   sources:
     - hardikpandya/stop-slop
     - op7418/Humanizer-zh
@@ -96,6 +97,8 @@ metadata:
 - 使用 dbs-ai-check 内容时保留 dontbesilent 署名和来源说明；再分发本 Skill 时同时保留 `THIRD_PARTY_NOTICES.md`。
 
 ## 来源与许可
+
+本仓库原创内容与改编内容采用 MIT + NO CLAUDE License（MITNC-1.0，SPDX `LicenseRef-MITNC-1.0`），允许商业使用，但排除 Anthropic, PBC 及其条款定义的关联方。三个上游项目保留原始 MIT 许可；dbs-ai-check 内容按单独书面授权使用，不由本许可证重新许可。
 
 本 Skill 综合以下项目：
 

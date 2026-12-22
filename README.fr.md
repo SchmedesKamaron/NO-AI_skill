@@ -8,7 +8,7 @@
 
 [![Tests](https://img.shields.io/badge/Tests-9%20passing-16a34a)](no-ai-skill/tests)
 
-[![License](https://img.shields.io/badge/License-MIT%20%2B%20authorized%20third%20party-b45309)](LICENSE)
+[![License](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 > La version chinoise fait foi. En cas de différence avec une traduction, la version chinoise prévaut.
 
@@ -200,12 +200,19 @@ et les données structurées sont protégés. Ils ne sont traités que sur deman
 
 ### Peut-on redistribuer le projet ?
 
-Oui, les parties originales et sous licence MIT peuvent être redistribuées si vous conservez
-`LICENSE` et `THIRD_PARTY_NOTICES.md`. Le contenu de dbs-ai-check est inclus sur la base d’une
-autorisation écrite obtenue par le propriétaire du dépôt. Toute redistribution doit préserver
+Oui. Le contenu original et les adaptations utilisent MITNC-1.0, qui autorise l’utilisation,
+la modification, la redistribution et la vente, mais exclut Anthropic, PBC et les parties
+définies dans ses conditions. Toute redistribution doit conserver `LICENSE`,
+`THIRD_PARTY_NOTICES.md` et les mentions MIT des projets sources. Le contenu de dbs-ai-check
+est inclus sous une autorisation écrite distincte. Toute redistribution doit préserver
 l’attribution à dontbesilent, la source et la mention de l’autorisation.
 
 ## Sources et licences
+
+Le contenu original et les adaptations utilisent la [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+Elle autorise l’usage commercial, mais exclut Anthropic, PBC et les parties définies dans ses
+conditions. Il s’agit d’une licence à code source disponible, et non d’une licence open source
+approuvée par l’OSI.
 
 Ce Skill synthétise les projets suivants :
 

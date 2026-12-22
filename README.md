@@ -8,7 +8,7 @@
 
 [![测试](https://img.shields.io/badge/Tests-9%20passing-16a34a)](no-ai-skill/tests)
 
-[![许可](https://img.shields.io/badge/License-MIT%20%2B%20authorized%20third%20party-b45309)](LICENSE)
+[![许可](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 > 中文版为基准文本；如译文与中文版存在差异，以中文版为准。
 
@@ -178,9 +178,11 @@ python no-ai-skill/scripts/audit_text.py README.fr.md
 
 ### 可以再分发吗？
 
-可以再分发本项目原创及 MIT 部分，但必须保留 `LICENSE` 和 `THIRD_PARTY_NOTICES.md`。dbs-ai-check 内容依据仓库所有者取得的书面授权纳入，再分发时仍需保留 dontbesilent 署名、来源和授权说明。
+可以。本项目原创内容与改编内容采用 MITNC-1.0，允许使用、修改、再分发和销售，但排除 Anthropic, PBC 及其条款定义的关联方。再分发时必须保留 `LICENSE`、`THIRD_PARTY_NOTICES.md` 和上游 MIT 声明。dbs-ai-check 内容依据单独书面授权纳入，仍需保留 dontbesilent 署名、来源和授权说明。
 
 ## 来源与许可
+
+本仓库原创内容与改编内容采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)。它允许商业使用，但明确排除 Anthropic, PBC 及其条款定义的关联方；该许可证属于源代码可用许可，并非 OSI 认可的开源许可证。
 
 本 Skill 综合以下项目：
 

@@ -2,9 +2,11 @@
 
 This repository contains an original synthesis and rewrite of MIT-licensed projects, plus dbs-ai-check material used under separate written authorization.
 
+SchmedesKamaron's original synthesis and adaptations are provided under the MIT + NO CLAUDE License (`MITNC-1.0`, SPDX `LicenseRef-MITNC-1.0`). That license permits use, modification, redistribution, and sale, but excludes Anthropic, PBC and the parties defined in its Section 2. It is a source-available license, not an OSI-approved open-source license.
+
 ## MIT-licensed sources
 
-Their copyright notices and permission terms are reproduced in `LICENSE`.
+These projects retain their original MIT licenses. Their copyright notices and permission terms are reproduced in Appendix A of `LICENSE`. The MITNC-1.0 terms do not remove the upstream MIT permissions or notices.
 
 | Project | Fixed commit reviewed | Use in this repository |
 |---|---|---|
@@ -22,7 +24,7 @@ Their copyright notices and permission terms are reproduced in `LICENSE`.
 
 The repository owner has confirmed that they hold written permission from dontbesilent to publish and redistribute this adapted material. Attribution and source references are preserved here and in the included reference file.
 
-The upstream repository's default license restricts redistribution without written permission. This repository relies on the separate authorization stated above for the dbs-ai-check material; the MIT license in `LICENSE` does not relicense dontbesilent's original content.
+The upstream repository's default license restricts redistribution without written permission. This repository relies on the separate authorization stated above for the dbs-ai-check material. Neither the MITNC-1.0 license nor the upstream MIT terms in `LICENSE` relicense dontbesilent's original content.
 
 ## User-supplied links
 
