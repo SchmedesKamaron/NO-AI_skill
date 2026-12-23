@@ -196,3 +196,7 @@ python no-ai-skill/scripts/audit_text.py README.fr.md
 仓库所有者已取得 dontbesilent 的书面许可，允许将 dbs-ai-check 内容公开发布和再分发。`references/dbs-features.md` 保留原始署名、固定提交和 22 特征说明。
 
 固定提交、版权与许可边界详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 和 [LICENSE](LICENSE)。
+
+## 联系
+
+若有疑问，可发邮件至 [zoexiong@fantastic-studio.top](mailto:zoexiong@fantastic-studio.top)。

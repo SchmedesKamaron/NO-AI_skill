@@ -221,3 +221,7 @@ pinned commit, and description of the 22 features.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [LICENSE](LICENSE) for pinned commits,
 copyright information, and licensing boundaries.
+
+## Contact
+
+If you have any questions, email [zoexiong@fantastic-studio.top](mailto:zoexiong@fantastic-studio.top).

@@ -229,3 +229,7 @@ originale, le commit fixé et la description des 22 caractéristiques.
 
 Les commits fixés, les informations de droit d’auteur et les limites de licence sont détaillés
 dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) et [LICENSE](LICENSE).
+
+## Contact
+
+Si vous avez des questions, écrivez à [zoexiong@fantastic-studio.top](mailto:zoexiong@fantastic-studio.top).
