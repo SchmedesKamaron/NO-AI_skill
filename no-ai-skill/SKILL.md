@@ -3,7 +3,7 @@ name: no-ai-skill
 description: 诊断并编辑中文或英文文本中的模板腔、空泛铺垫、机械排比、翻译腔、装饰性排版和过度确定表达，同时保留事实、数字、条件、归因、作者声音与受保护内容。适用于文章、README、Issue 回复、周报、产品说明、聊天回复的审稿、去 AI 味、说人话改写、dbs 22 特征深度诊断、意图引导改写、修订清单和按材料起草；不判断作者身份，不保证通过任何 AI 检测器。
 agent_created: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   license: "LicenseRef-MITNC-1.0"
   sources:
     - hardikpandya/stop-slop
