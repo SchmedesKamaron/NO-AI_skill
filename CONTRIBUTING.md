@@ -29,6 +29,15 @@ python -m unittest discover -s no-ai-skill/tests -v
 - 改动 `no-ai-skill/SKILL.md` 中的 `metadata.version` 时，同步更新 `changelog/README.md` 的版本索引，并新增或补充对应的 `changelog/v<主版本>.<次版本>.<修订号>.md`。未发布改动先放入对应版本的“未发布”部分，发布后再补齐日期和提交信息。
 - 新增或修改诊断规则、改写边界时，在 `no-ai-skill/references/examples.md` 补充可核对的前后对照。
 
+## 变更记录必须同步
+
+仓库内任何变动都要在 `changelog/` 中体现，包括合并分支、文档修订、脚本与测试、许可与署名、配置与 CI 工作流、回滚和重命名。只有 `changelog/` 自身变动时无需重复记录。
+
+- 按 `changelog/README.md` 的规则归类到「新增 / 变更 / 修复 / 其他 / 验证」，写明具体变化，不用“合并分支”或“常规更新”代替。
+- 合并分支时汇总该分支引入的全部变化，注明来源分支或 PR 编号；回滚写明被撤销的内容与原因。
+- 未发布改动写入当前版本的“未发布”部分；正式发布时补齐日期、提交信息，并同步更新版本索引与 `no-ai-skill/SKILL.md` 的 `metadata.version`。
+- 提交前用 `git status` 自查；`.github/workflows/changelog-check.yml` 会对 Pull Request 和推送到 `main` 的改动做强制检查。
+
 ## 验证
 
 ```bash

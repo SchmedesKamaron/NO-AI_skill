@@ -1,0 +1,50 @@
+name: Changelog check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify changelog was updated
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            diff_range="origin/$BASE_REF...HEAD"
+          elif [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
+            diff_range="$BEFORE_SHA..HEAD"
+          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
+            diff_range="HEAD~1..HEAD"
+          else
+            echo "Initial commit; skip changelog check."
+            exit 0
+          fi
+
+          changed=$(git diff --name-only "$diff_range")
+          if [ -z "$changed" ]; then
+            echo "No file changes detected."
+            exit 0
+          fi
+
+          if printf '%s\n' "$changed" | grep -q '^changelog/'; then
+            echo "Changelog updated."
+            exit 0
+          fi
+
+          echo "::error::Changes outside changelog/ require an update in changelog/."
+          printf '%s\n' "$changed"
+          exit 1
