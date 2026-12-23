@@ -4,6 +4,8 @@
 
 [![Agent Skill](https://img.shields.io/badge/Agent%20Skill-Compatible-2563eb)](no-ai-skill/SKILL.md)
 
+[![Version](https://img.shields.io/badge/Version-1.1.1-2563eb)](changelog/v1.1.1.md)
+
 [![Documentation](https://img.shields.io/badge/Docs-中文%20%7C%20English%20%7C%20Français-64748b)](README.md)
 
 [![Tests](https://img.shields.io/badge/Tests-9%20passing-16a34a)](no-ai-skill/tests)
