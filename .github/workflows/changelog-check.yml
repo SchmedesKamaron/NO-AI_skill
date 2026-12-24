@@ -13,34 +13,52 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # 本仓库采用 SHA-256 对象格式，actions/checkout 默认按 SHA-1 协商会失败，
+      # 因此改用原生 git 以 sha256 格式克隆。
+      - name: Clone repository (SHA-256)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin "${{ github.sha }}"
+          git checkout -f FETCH_HEAD
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Run unit tests
         run: python -m unittest discover -s no-ai-skill/tests -v
+
       - name: Check README structure consistency
         run: python no-ai-skill/scripts/check_readmes.py
 
   changelog:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Clone repository (SHA-256, full history)
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git fetch origin "${{ github.sha }}"
+
       - name: Verify changelog was updated
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
           BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
         run: |
+          git checkout -f "$HEAD_SHA"
+
           if [ "$EVENT_NAME" = "pull_request" ]; then
-            diff_range="origin/$BASE_REF...HEAD"
-          elif [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null; then
-            diff_range="$BEFORE_SHA..HEAD"
-          elif git rev-parse --verify HEAD~1 >/dev/null 2>&1; then
-            diff_range="HEAD~1..HEAD"
+            # 拉取 base 分支以便对比
+            git fetch origin "$BASE_REF"
+            diff_range="FETCH_HEAD...$HEAD_SHA"
+          elif [ -n "$BEFORE_SHA" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            diff_range="$BEFORE_SHA..$HEAD_SHA"
+          elif git rev-parse --verify "$HEAD_SHA"~1 >/dev/null 2>&1; then
+            diff_range="$HEAD_SHA"~1.."$HEAD_SHA"
           else
             echo "Initial commit; skip changelog check."
             exit 0
