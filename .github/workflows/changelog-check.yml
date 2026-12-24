@@ -45,6 +45,6 @@ jobs:
             exit 0
           fi
 
-          echo "::error::Changes outside changelog/ require an update in changelog/."
+          echo "::error::Changes outside changelog/ require a matching update in changelog/."
           printf '%s\n' "$changed"
           exit 1
