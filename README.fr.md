@@ -152,6 +152,13 @@ La vérification par script est un outil d’appui. L’Agent effectue le diagno
 22 caractéristiques, préserve le sens et évalue la voix de l’auteur en contexte. Chaque résultat
 doit être revu par un humain.
 
+Les trois README (chinois, anglais, français) sont maintenus en parallèle. Un script de vérification
+de structure garantit que leurs niveaux de titre, tableaux et blocs de code ne divergent pas :
+
+```bash
+python no-ai-skill/scripts/check_readmes.py
+```
+
 ## Structure du projet
 
 ```text
@@ -164,9 +171,11 @@ no-ai-skill/
 │   ├── revision.md             # Listes de révisions et sécurité des fichiers
 │   └── examples.md             # Exemples avant/après
 ├── scripts/
-│   └── audit_text.py           # Audit déterministe du texte
+│   ├── audit_text.py           # Audit déterministe du texte
+│   └── check_readmes.py        # Vérification de la structure des trois README
 └── tests/
-    └── test_audit_text.py
+    ├── test_audit_text.py
+    └── test_check_readmes.py
 ```
 
 ## Développement et vérification

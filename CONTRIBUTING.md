@@ -31,7 +31,7 @@ python -m unittest discover -s no-ai-skill/tests -v
 
 ## 变更记录必须同步
 
-仓库内任何变动都要在 `changelog/` 中体现，包括合并分支、文档修订、脚本与测试、许可与署名、配置与 CI 工作流、回滚和重命名。只有 `changelog/` 自身变动时无需重复记录。
+仓库内 `changelog/` 之外的任何变动都要同步更新 `changelog/`，包括合并分支、文档修订、脚本与测试、许可与署名、配置与 CI 工作流、回滚和重命名。唯一的例外是 `changelog/` 自身的编排调整，此时无需再为其新增记录。
 
 - 按 `changelog/README.md` 的规则归类到「新增 / 变更 / 修复 / 其他 / 验证」，写明具体变化，不用“合并分支”或“常规更新”代替。
 - 合并分支时汇总该分支引入的全部变化，注明来源分支或 PR 编号；回滚写明被撤销的内容与原因。
@@ -45,6 +45,7 @@ python -m unittest discover -s no-ai-skill/tests -v
 python no-ai-skill/scripts/audit_text.py README.md
 python no-ai-skill/scripts/audit_text.py README.en.md
 python no-ai-skill/scripts/audit_text.py README.fr.md
+python no-ai-skill/scripts/check_readmes.py
 python no-ai-skill/scripts/audit_text.py <改动过的文档>
 ```
 

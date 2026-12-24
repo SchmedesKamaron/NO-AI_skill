@@ -134,6 +134,12 @@ python no-ai-skill/scripts/audit_text.py article.md --format json
 
 脚本检查是辅助手段。22 特征诊断、语义保护和作者声音判断仍由 Agent 结合上下文完成；所有脚本提示都需要人工复核。
 
+三语 README（中文、英文、法文）内容平行，另有一份结构骨架校验脚本，确保三者标题层级、表格与代码块不会因漏同步而漂移：
+
+```bash
+python no-ai-skill/scripts/check_readmes.py
+```
+
 ## 项目结构
 
 ```text
@@ -146,9 +152,11 @@ no-ai-skill/
 │   ├── revision.md             # 修订清单与文件安全
 │   └── examples.md             # 改写对照
 ├── scripts/
-│   └── audit_text.py           # 确定性文本审计
+│   ├── audit_text.py           # 确定性文本审计
+│   └── check_readmes.py        # 三语 README 骨架校验
 └── tests/
-    └── test_audit_text.py
+    ├── test_audit_text.py
+    └── test_check_readmes.py
 ```
 
 ## 开发与验证
