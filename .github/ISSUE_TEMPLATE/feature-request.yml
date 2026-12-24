@@ -1,0 +1,34 @@
+---
+name: 功能建议
+description: 提出新的诊断特征、改写模式或文档改进建议
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 背景与动机
+      description: 当前存在什么问题或不足，促使你提这个建议
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议内容
+      description: 具体想新增或改动的规则、模式或文档
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 前后对照示例
+      description: 如涉及改写规则，请附一段原文与期望改法
+    validations:
+      required: false
+  - type: textarea
+    id: note
+    attributes:
+      label: 补充说明
+      description: 边界、适用范围或其他注意点
+    validations:
+      required: false
