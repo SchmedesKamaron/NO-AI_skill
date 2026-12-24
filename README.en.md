@@ -148,6 +148,13 @@ modifying files or determining authorship.
 Script checks are a supporting tool. The Agent still performs 22-feature diagnosis, semantic
 preservation, and author-voice judgment in context. Every finding requires human review.
 
+The three READMEs (Chinese, English, French) are maintained in parallel. A structure check script
+ensures their heading levels, tables, and code blocks do not drift out of sync:
+
+```bash
+python no-ai-skill/scripts/check_readmes.py
+```
+
 ## Project structure
 
 ```text
@@ -160,9 +167,11 @@ no-ai-skill/
 │   ├── revision.md             # Revision checklists and file safety
 │   └── examples.md             # Before-and-after revisions
 ├── scripts/
-│   └── audit_text.py           # Deterministic text audit
+│   ├── audit_text.py           # Deterministic text audit
+│   └── check_readmes.py        # Three-language README structure check
 └── tests/
-    └── test_audit_text.py
+    ├── test_audit_text.py
+    └── test_check_readmes.py
 ```
 
 ## Development and verification

@@ -45,6 +45,7 @@ python -m unittest discover -s no-ai-skill/tests -v
 python no-ai-skill/scripts/audit_text.py README.md
 python no-ai-skill/scripts/audit_text.py README.en.md
 python no-ai-skill/scripts/audit_text.py README.fr.md
+python no-ai-skill/scripts/check_readmes.py
 python no-ai-skill/scripts/audit_text.py <改动过的文档>
 ```
 
